@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lettre dans l’enveloppe</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(
+          circle at bottom,
+          #0b0c2a,
+          #1a1f4b,
+          #2b2f5a
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: "Playfair Display", serif;
+        color: white;
+        overflow: hidden;
+      }
+
+      h1 {
+        margin-bottom: 40px;
+        font-size: 26px;
+        text-align: center;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.7;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* Stars */
+      .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: twinkle 3s infinite alternate;
+      }
+
+      .star:nth-child(1) {
+        width: 4px;
+        height: 4px;
+        top: 10%;
+        left: 20%;
+        animation-duration: 2s;
+      }
+      .star:nth-child(2) {
+        width: 3px;
+        height: 3px;
+        top: 30%;
+        left: 70%;
+        animation-duration: 3s;
+      }
+      .star:nth-child(3) {
+        width: 5px;
+        height: 5px;
+        top: 60%;
+        left: 40%;
+        animation-duration: 4s;
+      }
+      .star:nth-child(4) {
+        width: 2px;
+        height: 2px;
+        top: 80%;
+        left: 80%;
+        animation-duration: 2.5s;
+      }
+      .star:nth-child(5) {
+        width: 3px;
+        height: 3px;
+        top: 50%;
+        left: 15%;
+        animation-duration: 3.5s;
+      }
+
+      /* Envelope */
+      .envelope {
+        width: 380px;
+        height: 260px;
+        background: #3b5fc0;
+        position: relative;
+        border-radius: 12px;
+        cursor: pointer;
+        overflow: hidden;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      }
+
+      .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #2d4ba1;
+        clip-path: polygon(0 0, 50% 55%, 100% 0);
+        transform-origin: top;
+        transition: transform 0.7s ease;
+        z-index: 3;
+      }
+
+      /* Letter inside envelope */
+      .letter {
+        position: absolute;
+        width: 94%;
+        height: 100%;
+        background: #ffffff;
+        top: 100%; /* Caché au départ */
+        left: 3%;
+        border-radius: 8px;
+        transition: top 0.7s ease;
+        padding: 25px 20px;
+        box-sizing: border-box;
+        color: #222;
+        text-align: center;
+        font-family: "Playfair Display", serif;
+        z-index: 1;
+        overflow: hidden;
+        display: flex;
+        align-items: center; /* centre verticalement le texte */
+        justify-content: center;
+      }
+
+      .letter.open {
+        top: 0; /* Affiche complètement dans l’enveloppe */
+      }
+
+      .letter p {
+        font-size: 16px;
+        line-height: 1.6; /* espace entre les phrases */
+        margin: 0;
+      }
+
+      .envelope.open .flap {
+        transform: rotateX(180deg);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Stars -->
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+    <div class="star"></div>
+
+    <h1>
+      Un petit geste pour toi 💌<br />
+      Clique sur l’enveloppe
+    </h1>
+
+    <div class="envelope" onclick="toggleLetter()">
+      <div class="flap"></div>
+      <div class="letter" id="letter">
+        <p>
+          Je sais que tu n’es pas dans ton meilleur jour…<br /><br />
+          Juste un petit mot pour égayer un peu ta nuit. J’espère que ça te fera
+          sourire ! ✨<br /><br />
+          Ne t’inquiète pas, ça va passer, et je suis là si tu as besoin de
+          parler ou simplement de te changer les idées.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      function toggleLetter() {
+        const letter = document.getElementById("letter");
+        const envelope = document.querySelector(".envelope");
+        letter.classList.toggle("open"); // Ouvre / ferme la lettre
+        envelope.classList.toggle("open"); // Ouvre / ferme le flap
+      }
+    </script>
+  </body>
+</html>
